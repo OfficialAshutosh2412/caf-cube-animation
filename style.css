@@ -1,0 +1,162 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  background: #121212;
+  height: 100svh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+section {
+  overflow: hidden;
+  padding: 20px;
+  padding-bottom: 0px;
+  transform: rotate(325.5deg);
+}
+/*square*/
+.sqr,
+.path {
+  background: white;
+}
+.path {
+  height: 12px;
+  width: 300px;
+  border-radius: 10px;
+}
+.sqr {
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  grid-template-columns: repeat(3, 1fr);
+  width: 60px;
+  height: 60px;
+  padding: 5px;
+  justify-items: center;
+  align-items: center;
+  animation: animate 6s linear infinite;
+  transform-origin: center center;
+  border-radius: 10px;
+}
+.sqr div {
+  height: 13px;
+  width: 13px;
+  background: #000;
+  border-radius: 50%;
+}
+
+.sqr div:nth-child(1) {
+  grid-area: 1/1;
+}
+.sqr div:nth-child(2) {
+  grid-area: 1/3;
+}
+.sqr div:nth-child(3) {
+  grid-area: 2/2;
+}
+.sqr div:nth-child(4) {
+  grid-area: 3/1;
+}
+.sqr div:nth-child(5) {
+  grid-area: 3/3;
+}
+@keyframes animate {
+  /* initial condition */
+  0% {
+    transform: translateX(0px) rotate(0deg);
+  }
+  10% {
+    transform: translateX(0px) rotate(0deg);
+  }
+  20% {
+    transform: translateX(60px) rotate(90deg);
+  }
+  30% {
+    transform: translateX(60px) rotate(90deg);
+  }
+  40% {
+    transform: translateX(120px) rotate(180deg);
+  }
+  50% {
+    transform: translateX(120px) rotate(180deg);
+  }
+  60% {
+    transform: translateX(180px) rotate(270deg);
+  }
+  70% {
+    transform: translateX(180px) rotate(270deg);
+  }
+  80% {
+    transform: translateX(240px) rotate(360deg);
+  }
+  90% {
+    transform: translateX(240px) rotate(360deg);
+  }
+  100% {
+    transform: translateX(0px) rotate(0deg);
+  }
+}
+
+@media screen and (max-width: 400px) {
+  .path {
+    height: 10px;
+    width: 200px;
+  }
+  .sqr {
+    width: 40px;
+    height: 40px;
+    padding: 5px;
+    border-radius: 5px;
+  }
+  .sqr div {
+    height: 8px;
+    width: 8px;
+  }
+  @keyframes animate {
+    /* initial condition */
+    0% {
+      transform: translateX(0px) rotate(0deg);
+    }
+    /* pause */
+    10% {
+      transform: translateX(0px) rotate(0deg);
+    }
+    /* move */
+    20% {
+      transform: translateX(40px) rotate(90deg);
+    }
+    /* pause */
+    30% {
+      transform: translateX(40px) rotate(90deg);
+    }
+    /* move */
+    40% {
+      transform: translateX(80px) rotate(180deg);
+    }
+    /* pause */
+    50% {
+      transform: translateX(80px) rotate(180deg);
+    }
+    /* move */
+    60% {
+      transform: translateX(120px) rotate(270deg);
+    }
+    /* pause */
+    70% {
+      transform: translateX(120px) rotate(270deg);
+    }
+    /* move */
+    80% {
+      transform: translateX(160px) rotate(360deg);
+    }
+    /* pause */
+    90% {
+      transform: translateX(160px) rotate(360deg);
+    }
+    /* return */
+    100% {
+      transform: translateX(0px) rotate(0deg);
+    }
+  }
+}
